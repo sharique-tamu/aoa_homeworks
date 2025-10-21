@@ -16,9 +16,31 @@ typedef long long ll;
 typedef vector<int> vi;
 typedef pair<int, int> pi;
 
-int ssp_dijkstra(int node, vector<vector<int>> &adj, int n)
+int ssp_dijkstra(int src, int dest, vector<vector<pi>> &adj, int n)
 {
-  
+  vi visited(n, false);  
+  vi distance(n, INT_MAX);  
+
+  priority_queue<pi, vector<pi>, greater<pi>> pq;
+  pq.push({0, src});
+  while(!pq.empty())
+  {
+    pi top = pq.top();
+    pq.pop();
+    int dist = top.first;
+    int u = top.second;
+    distance[u] = dist;
+    for(auto &p: adj[src])
+    {
+      int v = p.first;
+      int d = p.second;
+      if(!visited[v])
+      {
+        pq.push({v, dist+d});
+      }
+    }
+  }
+  return distance[dest];
 }
 
 void solve(int tc) { }
