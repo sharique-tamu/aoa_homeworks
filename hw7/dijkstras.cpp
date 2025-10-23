@@ -28,6 +28,8 @@ int ssp_dijkstra(int src, int dest, vector<vector<pi>> &adj, int n)
     pq.pop();
     int dist = top.first;
     int u = top.second;
+    if(dist > distance[u])
+      continue;
     for(auto &p: adj[u])
     {
       int v = p.first;
