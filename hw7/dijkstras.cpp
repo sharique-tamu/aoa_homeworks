@@ -19,6 +19,7 @@ typedef pair<int, int> pi;
 int ssp_dijkstra(int src, int dest, vector<vector<pi>> &adj, int n)
 {
   vi distance(n, INT_MAX);  
+  vector<bool> relaxed(n, false);
 
   priority_queue<pi, vector<pi>, greater<pi>> pq;
   pq.push({0, src});
@@ -28,13 +29,14 @@ int ssp_dijkstra(int src, int dest, vector<vector<pi>> &adj, int n)
     pq.pop();
     int dist = top.first;
     int u = top.second;
-    if(dist > distance[u])
+    if(relaxed[u])
       continue;
+    relaxed[u] = true;
     for(auto &p: adj[u])
     {
       int v = p.first;
       int d = p.second;
-      if(d+dist < distance[v])
+      if(!relaxed[v] && d+dist < distance[v])
       {
         distance[v] = d+ dist;
         pq.push({dist+d, v});
