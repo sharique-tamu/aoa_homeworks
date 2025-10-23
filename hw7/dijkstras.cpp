@@ -18,7 +18,6 @@ typedef pair<int, int> pi;
 
 int ssp_dijkstra(int src, int dest, vector<vector<pi>> &adj, int n)
 {
-  vi visited(n, false);  
   vi distance(n, INT_MAX);  
 
   priority_queue<pi, vector<pi>, greater<pi>> pq;
@@ -29,21 +28,39 @@ int ssp_dijkstra(int src, int dest, vector<vector<pi>> &adj, int n)
     pq.pop();
     int dist = top.first;
     int u = top.second;
-    distance[u] = dist;
-    for(auto &p: adj[src])
+    for(auto &p: adj[u])
     {
       int v = p.first;
       int d = p.second;
-      if(!visited[v])
+      if(d+dist < distance[v])
       {
-        pq.push({v, dist+d});
+        distance[v] = d+ dist;
+        pq.push({dist+d, v});
       }
     }
   }
   return distance[dest];
 }
 
-void solve(int tc) { }
+void add_edge(vector<vector<pi>>&adj, int x, int y, int wt)
+{
+  adj[x].PB({y, wt});
+  adj[y].PB({x, wt});
+}
+
+void solve(int tc) { 
+  int n = 8;
+  vector<vector<pi>> adj(n);
+  add_edge(adj, 0, 1, 10);
+  add_edge(adj, 0, 3, 40);
+  add_edge(adj, 1, 2, 20);
+  add_edge(adj, 2, 7, 1);
+  add_edge(adj, 2, 6, 30);
+  add_edge(adj, 3, 5, 50);
+  add_edge(adj, 5, 6, 3);
+  add_edge(adj, 6, 7, 2);
+  cout<<ssp_dijkstra(0, 6, adj, n);
+}
 
 int main() {
   // Fast I/O - Remove in case of interactive
