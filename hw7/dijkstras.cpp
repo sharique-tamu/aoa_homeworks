@@ -88,7 +88,7 @@ void solve(int tc) {
 
   add_edge(adj, 12, 13, 2);
 
-  add_edge(adj, 13, 14);
+  add_edge(adj, 13, 14, 2);
   add_edge(adj, 13, 21);
 
   add_edge(adj, 14, 16);
@@ -107,8 +107,16 @@ void solve(int tc) {
   add_edge(adj, 21, 22, 2);
   vi res =ssp_dijkstra(1, adj,n+1); 
   vi dest = {6, 8, 9, 15, 16, 22};
+  map<int,vi> mp;
   for(auto &i:dest)
-    cout<<i<<": "<<res[i]<<'\n';
+    mp[res[i]].PB(i);
+  for(auto &i: mp)
+  {
+    cout<<i.first<<": ";
+    for(auto &j:i.second)
+      cout<<j<<' ';
+    cout<<'\n';
+  }
 }
 
 int main() {
